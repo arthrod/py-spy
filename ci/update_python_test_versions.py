@@ -13,7 +13,7 @@ def parse_version(v):
 
 
 def get_github_python_versions():
-    versions_json = requests.get(_VERSIONS_URL).json()
+    versions_json = requests.get(_VERSIONS_URL, timeout=60).json()
 
     # windows platform support isn't great for older versions of python
     # get a map of version: platform/arch so we can exclude here
